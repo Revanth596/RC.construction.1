@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RC Constructions • Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background Image -->
+  <div class="bg-image"></div>
+  <div class="overlay"></div>
+
+  <!-- Login UI -->
+  <div class="wrapper">
+    <div class="login-card">
+      <div class="badge">ADMIN LOGIN</div>
+
+      <h1>RC CONSTRUCTIONS</h1>
+      <p class="sub">Buildings • Interior • Estimation • Structure</p>
+
+      <div class="field">
+        <label>Username</label>
+        <input id="user" type="text" placeholder="Enter username" />
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input id="pass" type="password" placeholder="Enter password" />
+          <button type="button" class="eye-toggle" onclick="togglePassword()" title="Toggle password visibility">
+            <svg class="eye-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+            <svg class="eye-icon-slash" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <path d="M11.83 9L5.5 2.7c-1.4-1.4-3.7-.9-4.2.9L1 6.5c-2 3.5-2 7.7 0 11.2l3.3 3.1c.5.4.9 1.4.9 2 0 1.7 1.3 3 3 3 .6 0 1.6-.5 2-.9L19 12.1c1.4-1.3 1.9-3.6.9-5.2l1-1.8c2-3.5 2-7.7 0-11.2l-3.3-3.1c-.5-.4-.9-1.4-.9-2 0-1.7-1.3-3-3-3-.6 0-1.6.5-2 .9L11.83 9zM12 4c2.21 0 4 1.79 4 4 0 .55-.11 1.08-.3 1.59l-4.29-4.29C10.92 4.11 11.45 4 12 4zm0 14c-2.21 0-4-1.79-4-4 0-.55.11-1.08.3-1.59l4.29 4.29c.51.19 1.04.3 1.59.3 2.21 0 4-1.79 4-4 0-.55-.11-1.08-.3-1.59l-4.29 4.29c-.51.19-1.04.3-1.59.3z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn" onclick="login()">Login</button>
+
+      <p id="err" class="error"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

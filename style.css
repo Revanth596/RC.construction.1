@@ -1,0 +1,274 @@
+/* =====================
+   GLOBAL THEME
+===================== */
+:root {
+  --primary: #0f172a;
+  --secondary: #1e293b;
+  --accent: #38bdf8;
+  --card: #ffffff;
+  --muted: #94a3b8;
+  --bg: linear-gradient(135deg, #0f172a, #020617);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--primary);
+  animation: pageFade 0.6s ease;
+}
+
+/* =====================
+   PROFESSIONAL HEADER
+===================== */
+.site-header {
+  position: ;
+  top: 0;
+  z-index: 1000;
+  padding: 40px 20px 30px;
+  text-align: center;
+  color: #ffffff;
+  backdrop-filter: none;
+  animation: fadeDown 0.8s ease;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 42px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.site-header p {
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #cbd5f5;
+}
+
+/* =====================
+   CONTAINER
+===================== */
+.container {
+  max-width: 1100px;
+  margin: 0px auto 60px;
+  padding: 20px;
+}
+
+/* =====================
+   SECTIONS / CARDS
+===================== */
+.section {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 32px;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+  animation: fadeUp 0.6s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+.section h2 {
+  margin: 0 0 18px;
+  color: var(--primary);
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+/* =====================
+   LINKS AS BUTTONS
+===================== */
+.section a {
+  display: block;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #f1f5f9;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.section a:hover {
+  background: var(--accent);
+  color: #020617;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(56,189,248,0.45);
+}
+
+.section a:active {
+  transform: scale(0.97);
+}
+
+/* =====================
+   FORM UI (ESTIMATORS)
+===================== */
+form {
+  background: var(--card);
+  padding: 26px;
+  border-radius: 18px;
+  box-shadow: 0 18px 36px rgba(0,0,0,0.2);
+  animation: fadeUp 0.5s ease;
+}
+
+label {
+  font-weight: 600;
+  margin-top: 14px;
+  display: block;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.25);
+}
+
+/* =====================
+   BUTTONS
+===================== */
+button {
+  margin-top: 20px;
+  padding: 14px;
+  width: 100%;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(56,189,248,0.45);
+}
+
+/* =====================
+   TABLES
+===================== */
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+th {
+  background: #f1f5f9;
+}
+
+/* =====================
+   FOOTER (OPTIONAL)
+===================== */
+footer {
+  text-align: center;
+  color: #94a3b8;
+  padding: 20px 0;
+  font-size: 13px;
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .site-header h1 {
+    font-size: 32px;
+  }
+
+  .container {
+    margin-top: -40px;
+  }
+}
+.page-title h2 {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.page-title span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #cbd5f5;
+}
+header h2 {
+  color: ##cbd5f5;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+header p {
+  color: #cbd5f5;
+  margin-top: 6px;
+}
+
+
+.video-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:url('main.jpg') center/cover no-repeat;
+}

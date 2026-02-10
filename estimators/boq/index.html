@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Final BOQ & Total Cost</title>
+
+<link rel="stylesheet" href="../../style.css">
+
+<style>
+.boq-box{
+  background:#fff;
+  max-width:900px;
+  margin:auto;
+  padding:25px;
+  border-radius:14px;
+}
+
+.boq-row{
+  display:grid;
+  grid-template-columns:1fr 200px;
+  gap:20px;
+  align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.boq-row:last-child{
+  border-bottom:none;
+}
+
+.boq-row label{
+  font-weight:600;
+}
+
+.boq-row input{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #cbd5f5;
+}
+
+.total-box{
+  margin-top:25px;
+  background:#e0f2fe;
+  padding:18px;
+  border-radius:10px;
+  font-size:22px;
+  font-weight:700;
+  text-align:center;
+}
+
+.download-btn{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  background:#38bdf8;
+  cursor:pointer;
+}
+@media print{
+  .download-btn{ display:none !important; }
+}
+/* Print layout */
+@page { size: A4 portrait; margin: 6mm; }
+.print-only{ display:none; }
+@media print{
+  /* hide screen UI and show print view */
+  body{ background:#fff; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+  .site-header, .boq-box > :not(.print-only){ display:none !important; }
+  .boq-box{ max-width:100%; }
+  .print-only{ display:block; font-family:Arial, sans-serif; color:#111; margin:auto; }
+  .print-header{ text-align:center; border-bottom:2px solid #222; padding-bottom:10px; margin-bottom:14px; }
+  .print-logo{ font-size:26px; font-weight:800; }
+  .print-info{ margin-bottom:16px; font-size:13px; }
+  .info-row{ display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:40px; }
+  .info-item{ padding:6px 0; }
+  .company-details{ font-size:12px; color:#222; }
+  .print-meta{ text-align:right; font-size:13px; }
+  .table-container{ position:relative; margin-top:12px; }
+  .watermark-behind{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); font-size:60px; font-weight:700; color:rgba(0,0,0,0.08); pointer-events:none; z-index:0; white-space:nowrap; width:150%; text-align:center; }
+  .print-table{ width:100%; border-collapse:collapse; font-size:13px; position:relative; z-index:1; }
+  .print-table th, .print-table td{ border:1px solid #333; padding:9px 10px; }
+  .print-table td.amount{ text-align:right; }
+  .print-table tfoot th, .print-table tfoot td{ font-weight:700; }
+  .print-footer{ margin-top:12px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .signature{ width:40%; text-align:center; }
+  .print-only > *{ position:relative; z-index:1; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <h1>RC CONSTRUCTIONS</h1>
+  <div class="page-title">
+    <h2>Final BOQ & Total Cost</h2>
+  </div>
+</header>
+
+<main class="container fade-in">
+
+<div class="boq-box">
+
+  <!-- BOQ ROWS -->
+  <div class="boq-row"><label>Excavation</label><input data-key="excavationCost"></div>
+  <div class="boq-row"><label>PCC</label><input data-key="pccCost"></div>
+  <div class="boq-row"><label>RCC Column</label><input data-key="rccColumnCost"></div>
+  <div class="boq-row"><label>RCC Beam</label><input data-key="rccBeamCost"></div>
+  <div class="boq-row"><label>RCC Slab</label><input data-key="rccSlabCost"></div>
+  <div class="boq-row"><label>Brick Masonry</label><input data-key="brickCost"></div>
+  <div class="boq-row"><label>Plaster</label><input data-key="plasterCost"></div>
+  <div class="boq-row"><label>Flooring</label><input data-key="flooringCost"></div>
+  <div class="boq-row"><label>Doors & Windows</label><input data-key="doorsCost"></div>
+  <div class="boq-row"><label>Electrical</label><input data-key="electricalCost"></div>
+  <div class="boq-row"><label>Plumbing</label><input data-key="plumbingCost"></div>
+
+  <div class="boq-row"><label>Area (sq.ft)</label><input data-key="areaSqft" id="mainAreaSqft"></div>
+
+  <div class="boq-row"><label>Phone Number</label><input data-key="phoneNumber" id="mainPhone" placeholder="e.g. +91 98765 43210"></div>
+
+  <div class="boq-row"><label>Customer Name</label><input data-key="customerName"></div>
+
+  <div class="boq-row"><label>Project</label><input data-key="projectName"></div>
+
+  <div class="total-box" id="grandTotal">Grand Total : ₹ 0</div>
+
+  <button class="download-btn" onclick="downloadPDF()">Download BOQ PDF</button>
+
+  <!-- Professional print-only layout (visible only when printing) -->
+  <div class="print-only" id="printView">
+    <div class="print-header">
+      <div class="print-logo">RC CONSTRUCTIONS</div>
+    </div>
+
+    <div class="print-info">
+      <div class="info-row">
+        <div class="info-item"><strong>Customer:</strong> <span id="printCustomer"></span></div>
+        <div class="info-item"><strong>Project:</strong> <span id="printProject"></span></div>
+        <div class="info-item"><strong>Area:</strong> <span id="printArea"></span> sq.ft</div>
+        <div class="info-item"><strong>Phone:</strong> <span id="printPhone"></span></div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <div class="watermark-behind">RC CONSTRUCTIONS</div>
+      <table class="print-table" id="printTable">
+        <thead>
+          <tr><th style="width:50%">BOQ Item</th><th style="width:50%">Amount (₹)</th></tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr><th>Total</th><td class="amount" id="printTotal">0</td></tr>
+          <tr><th>Cost per sq.ft</th><td class="amount" id="printCostPerSqft">-</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="print-footer">
+      <div class="signature">
+        ____________________
+        <div>Prepared By</div>
+      </div>
+      <div class="signature">
+        ____________________
+        <div>Authorized Signature</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script>
+const inputs = document.querySelectorAll("input[data-key]");
+
+function loadValues(){
+  inputs.forEach(inp=>{
+    let val = localStorage.getItem(inp.dataset.key);
+    // default customer and project when none present
+    if(!val){
+      if(inp.dataset.key === 'customerName'){
+        val = 'Revanth';
+        localStorage.setItem('customerName', val);
+      }
+      if(inp.dataset.key === 'projectName'){
+        val = 'Project - 1';
+        localStorage.setItem('projectName', val);
+      }
+    }
+    if(val) inp.value = val;
+  });
+}
+
+function calculateTotal(){
+  let total = 0;
+  inputs.forEach(inp=>{
+    // Skip area, customer name, and project fields from total calculation
+    if(inp.dataset.key === 'areaSqft' || inp.dataset.key === 'customerName' || inp.dataset.key === 'projectName' || inp.dataset.key === 'phoneNumber') return;
+    total += Number(inp.value || 0);
+  });
+  document.getElementById("grandTotal").innerText =
+    "Grand Total : ₹ " + total.toLocaleString("en-IN");
+}
+
+inputs.forEach(inp=>{
+  inp.addEventListener("input", ()=>{
+    localStorage.setItem(inp.dataset.key, inp.value);
+    calculateTotal();
+  });
+});
+
+function downloadPDF(){
+  preparePrintView();
+  // give browser a moment to render print view
+  setTimeout(()=> window.print(), 120);
+}
+
+function preparePrintView(){
+  // populate header/meta
+  document.getElementById('printCustomer').innerText = localStorage.getItem('customerName') || '';
+  document.getElementById('printProject').innerText = localStorage.getItem('projectName') || '';
+  const areaVal = localStorage.getItem('areaSqft') || '';
+  document.getElementById('printArea').innerText = areaVal;
+  document.getElementById('printPhone').innerText = localStorage.getItem('phoneNumber') || '';
+
+  // build BOQ rows for print
+  const tbody = document.querySelector('#printTable tbody');
+  tbody.innerHTML = '';
+  const rows = document.querySelectorAll('.boq-row');
+  let total = 0;
+  rows.forEach(r=>{
+    const input = r.querySelector('input');
+    // Skip area, customer name, project, and phone fields from print table
+    if(input?.dataset.key === 'areaSqft' || input?.dataset.key === 'customerName' || input?.dataset.key === 'projectName' || input?.dataset.key === 'phoneNumber') return;
+    const label = r.querySelector('label')?.innerText || '';
+    const val = Number(input?.value || 0);
+    total += val;
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.innerText = label;
+    const td2 = document.createElement('td'); td2.className = 'amount'; td2.innerText = val ? val.toLocaleString('en-IN') : '0';
+    tr.appendChild(td1); tr.appendChild(td2);
+    tbody.appendChild(tr);
+  });
+
+  // totals
+  document.getElementById('printTotal').innerText = total.toLocaleString('en-IN');
+  const area = Number(areaVal || 0);
+  const cpsf = area > 0 ? (total / area) : 0;
+  document.getElementById('printCostPerSqft').innerText = cpsf ? ('₹ ' + cpsf.toFixed(2)) : '-';
+}
+
+loadValues();
+calculateTotal();
+</script>
+
+</body>
+</html>

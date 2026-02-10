@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RC Constructions – Estimation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<!-- 🔒 Redirect to Premium Login if not logged in (with 30 min auto-expiry) -->
+<script>
+  (function () {
+    try {
+      const ok = localStorage.getItem('rcLogin') === 'yes';
+      const exp = parseInt(localStorage.getItem('rcLoginExpiry') || '0', 10);
+      const now = Date.now();
+
+      // Expired session => clear
+      if (exp && now > exp) {
+        localStorage.removeItem('rcLogin');
+        localStorage.removeItem('rcLoginExpiry');
+      }
+
+      const stillOk = localStorage.getItem('rcLogin') === 'yes';
+      const stillExp = parseInt(localStorage.getItem('rcLoginExpiry') || '0', 10);
+
+      if (!stillOk || !stillExp) {
+        if (!sessionStorage.getItem('rcMainRedirected')) {
+          sessionStorage.setItem('rcMainRedirected', 'true');
+          window.location.href = "login/index.html";
+        }
+        return;
+      }
+
+      // Auto logout at expiry
+      const left = stillExp - Date.now();
+      if (left > 0) {
+        setTimeout(() => {
+          localStorage.removeItem('rcLogin');
+          localStorage.removeItem('rcLoginExpiry');
+          if (!sessionStorage.getItem('rcMainRedirected')) {
+            sessionStorage.setItem('rcMainRedirected', 'true');
+            window.location.href = "login/index.html";
+          }
+        }, left);
+      }
+    } catch (e) {
+      if (!sessionStorage.getItem('rcMainRedirected')) {
+        sessionStorage.setItem('rcMainRedirected', 'true');
+        window.location.href = "login/index.html";
+      }
+    }
+  })();
+</script>
+
+<style>
+/* ===== PAGE RESET ===== */
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+}
+/* ===== GLASS UI ONLY FOR MAIN PAGE ===== */
+
+main.container > .section {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+/* Section titles */
+main.container > .section h2 {
+  color: #ffffff !important;
+}
+
+/* Links */
+main.container > .section a {
+  background: rgba(255,255,255,0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* Hover */
+main.container > .section a:hover {
+  background: rgba(56,189,248,0.85) !important;
+  color: #000 !important;
+}
+
+/* ===== LOGIN PAGE ===== */
+#loginPage{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f172a;
+}
+
+.login-box{
+  background:#ffffff;
+  padding:30px;
+  width:320px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.login-box h2{
+  margin-bottom:20px;
+  color:#0f172a;
+}
+
+.login-box input{
+  width:100%;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:6px;
+  border:1px solid #cbd5e1;
+  font-size:14px;
+}
+
+/* LOGIN BUTTON */
+.login-box button{
+  width:100%;
+  padding:10px;
+  background:#38bdf8;
+  color:#0f172a;
+  border:none;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.login-box button:hover{
+  background:#0ea5e9;
+  color:#ffffff;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn{
+  margin:40px auto 20px;
+  display:block;
+  padding:8px 22px;
+  font-size:14px;
+  background:#38bdf8;
+  color:#0f172a;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.logout-btn:hover{
+  background:#0ea5e9;
+  color:#ffffff;
+}
+
+/* Logout timer (top-right corner) */
+#logoutTimer{
+  position:fixed;
+  top:16px;
+  right:16px;
+  background:rgba(0,0,0,0.65);
+  color:#fff;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  z-index:9999;
+  display:none;
+  font-family:inherit;
+}
+</style>
+</head>
+
+<body>
+
+<div class="video-bg"></div>
+
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>RC CONSTRUCTIONS</h2>
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="err" style="color:red;"></p>
+  </div>
+</div>
+
+<!-- ================= MAIN PAGE ================= -->
+<div id="mainPage" style="display:none;">
+
+<header class="site-header">
+  <h1>RC CONSTRUCTIONS</h1>
+  <p>Buildings • Interior • Estimation • Structure</p>
+</header>
+
+<main class="container">
+
+<section class="section">
+  <h2>Foundation</h2>
+  <a class="card" href="estimators/excavation/index.html">Excavation</a>
+  <a class="card" href="estimators/pcc/index.html">PCC</a>
+</section>
+
+<section class="section">
+  <h2>RCC Structure</h2>
+  <a class="card" href="estimators/rcc-column/index.html">RCC Column</a>
+  <a class="card" href="estimators/rcc-beam/index.html">RCC Beam</a>
+  <a class="card" href="estimators/rcc-slab/index.html">RCC Slab</a>
+</section>
+
+<section class="section">
+  <h2>Masonry & Finishing</h2>
+  <a class="card" href="estimators/brick/index.html">Brick Masonry</a>
+  <a class="card" href="estimators/plaster/index.html">Plaster</a>
+  <a class="card" href="estimators/flooring/index.html">Flooring</a>
+</section>
+
+<section class="section">
+  <h2>Openings</h2>
+  <a class="card" href="estimators/doors-windows/index.html">Doors & Windows</a>
+</section>
+
+<section class="section">
+  <h2>Services</h2>
+  <a class="card" href="estimators/electrical/index.html">Electrical</a>
+  <a class="card" href="estimators/plumbing/index.html">Plumbing</a>
+</section>
+
+<section class="section">
+  <h2>Cost & BOQ</h2>
+  <a class="card highlight" href="estimators/boq/index.html">Final BOQ</a>
+</section>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+
+</main>
+
+<!-- Countdown timer display -->
+<div id="logoutTimer" aria-live="polite"></div>
+</div>
+
+<script>
+const USERS = {
+  "Chandrukar Reddy":"Chandrukar@7",
+  "Revanth Reddy":"Revanth@10"
+};
+
+function login(){
+  const u = (document.getElementById('user')||{}).value.trim();
+  const p = (document.getElementById('pass')||{}).value.trim();
+  if(USERS[u] === p){
+    // mark logged-in and set expiry 5 minutes from now
+    localStorage.setItem("rcLogin","yes");
+    const expiry = Date.now() + 5 * 60 * 1000; // 5 minutes
+    localStorage.setItem("rcLoginExpiry", String(expiry));
+    showMain();
+  } else {
+    const errEl = document.getElementById('err');
+    if(errEl) errEl.innerText = "Invalid login";
+  }
+}
+
+function logout(){
+  // clear session and timer, then go to login
+  localStorage.removeItem("rcLogin");
+  localStorage.removeItem("rcLoginExpiry");
+  if(window._rcLogoutInterval) clearInterval(window._rcLogoutInterval);
+  window.location.href = "login/index.html";
+}
+
+function showMain(){
+  const lp = document.getElementById('loginPage');
+  const mp = document.getElementById('mainPage');
+  if(lp) lp.style.display = 'none';
+  if(mp) mp.style.display = 'block';
+  startLogoutTimer();
+}
+
+if(localStorage.getItem("rcLogin")==="yes"){
+  showMain();
+}
+
+// Start a visible countdown based on `rcLoginExpiry`
+function startLogoutTimer(){
+  try{
+    const el = document.getElementById('logoutTimer');
+    let exp = parseInt(localStorage.getItem('rcLoginExpiry')||'0',10);
+    if(!exp){ el.style.display='none'; return; }
+    // If stored expiry is longer than 5 minutes, reset it to 5 minutes from now
+    const MAX = 5 * 60 * 1000;
+    if (exp - Date.now() > MAX) {
+      exp = Date.now() + MAX;
+      localStorage.setItem('rcLoginExpiry', String(exp));
+    }
+    function update(){
+      const left = Math.max(0, exp - Date.now());
+      const secs = Math.ceil(left/1000);
+      const mm = String(Math.floor(secs/60)).padStart(2,'0');
+      const ss = String(secs%60).padStart(2,'0');
+      el.textContent = `${mm}:${ss}`;
+      el.style.display = secs>0 ? 'block' : 'none';
+      if(secs<=0){
+        clearInterval(window._rcLogoutInterval);
+        logout();
+      }
+    }
+    // clear any existing interval
+    if(window._rcLogoutInterval) clearInterval(window._rcLogoutInterval);
+    update();
+    window._rcLogoutInterval = setInterval(update, 1000);
+  }catch(e){/* ignore */}
+}
+</script>
+
+</body>
+</html>
